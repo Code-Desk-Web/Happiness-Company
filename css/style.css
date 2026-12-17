@@ -206,28 +206,19 @@ nav ul li a:hover {
     opacity: 0;
     transform: translateY(30px);
 }
-.services-card.animate:nth-child(1) {
-    animation: fadeInUp 1s ease-out 0.2s forwards;
+.services-card.animate {
+    animation: fadeInUp 0.5s ease-out forwards;
 }
 
-.services-card.animate:nth-child(2) {
-    animation: fadeInUp 1s ease-out 0.7s forwards;
-}
+/* stagger بسيط على الشاشات الكبيرة بس، عشان الكروت جنب بعض */
+@media (min-width: 769px) {
+    .services-card.animate:nth-child(3n+2) {
+        animation-delay: 0.1s;
+    }
 
-.services-card.animate:nth-child(3) {
-    animation: fadeInUp 1s ease-out 1.1s forwards;
-}
-
-.services-card.animate:nth-child(4) {
-    animation: fadeInUp 1s ease-out 1.3s forwards;
-}
-
-.services-card.animate:nth-child(5) {
-    animation: fadeInUp 1s ease-out 1.7s forwards;
-}
-
-.services-card.animate:nth-child(6) {
-    animation: fadeInUp 1s ease-out 2s forwards;
+    .services-card.animate:nth-child(3n) {
+        animation-delay: 0.2s;
+    }
 }
 
 .services-card:hover {
@@ -303,11 +294,11 @@ nav ul li a:hover {
 }
 
 .mission.animate {
-    animation: fadeInUp 1s ease-out 0.2s forwards;
+    animation: fadeInUp 0.5s ease-out forwards;
 }
 
 .vision.animate {
-    animation: fadeInUp 1s ease-out 0.7s forwards;
+    animation: fadeInUp 0.5s ease-out forwards;
 }
 
 .mission h3, .vision h3 {
