@@ -21,3 +21,16 @@ document.addEventListener('DOMContentLoaded', function() {
     observer.observe(vision);
 });
 
+
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('menuToggle');
+    const list = document.getElementById('navLinks');
+    if (!btn || !list) return;
+    const close = () => { list.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => {
+        const open = list.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    list.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+});

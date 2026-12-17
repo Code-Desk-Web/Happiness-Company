@@ -518,3 +518,34 @@ img {
 }
 
 
+
+
+/* ===== Mobile menu (hamburger) ===== */
+html { scroll-behavior: smooth; }
+section[id], footer[id] { scroll-margin-top: 90px; }
+.menu-toggle { display: none; }
+@media (max-width: 768px) {
+    section[id], footer[id] { scroll-margin-top: 60px; }
+    header { height: 56px; padding: 0; }
+    nav { flex-direction: row; padding: 0 14px; position: relative; }
+    .image { width: 110px; margin-top: 0; }
+    .hero { padding-top: 90px; }
+    .menu-toggle {
+        display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        width: 40px; height: 40px; padding: 8px; background: none; border: 0; cursor: pointer;
+    }
+    .menu-toggle span {
+        display: block; height: 3px; width: 100%; background: #003366; border-radius: 2px;
+        transition: transform .3s, opacity .3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    nav ul {
+        display: none; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0;
+        background: #fff; box-shadow: 0 6px 12px rgba(0, 51, 102, 0.15); padding: 6px 0;
+    }
+    nav ul.open { display: flex; }
+    nav ul li { margin: 0; }
+    nav ul li a { display: block; padding: 14px 24px; font-size: 17px; }
+}
