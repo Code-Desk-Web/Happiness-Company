@@ -7,11 +7,10 @@ document.addEventListener('DOMContentLoaded', function() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('animate');
-            } else {
-                entry.target.classList.remove('animate');
+                observer.unobserve(entry.target); // يظهر مرة واحدة ومايختفيش تاني
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: '0px 0px 100px 0px' }); // يبدأ قبل ما الكارت يوصل الشاشة
 
     servicesCards.forEach(card => {
         observer.observe(card);
