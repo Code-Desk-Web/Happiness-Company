@@ -204,20 +204,20 @@ nav ul li a:hover {
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(70px);
 }
 .services-card.animate {
-    animation: fadeInUp 0.5s ease-out forwards;
+    animation: revealUp 2s cubic-bezier(0.4, 0.2, 0.4, 1) forwards;
 }
 
 /* stagger بسيط على الشاشات الكبيرة بس، عشان الكروت جنب بعض */
 @media (min-width: 769px) {
     .services-card.animate:nth-child(3n+2) {
-        animation-delay: 0.1s;
+        animation-delay: 0.3s;
     }
 
     .services-card.animate:nth-child(3n) {
-        animation-delay: 0.2s;
+        animation-delay: 0.6s;
     }
 }
 
@@ -288,17 +288,17 @@ nav ul li a:hover {
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 51, 102, 0.1);
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(70px);
     margin-bottom: 20px ;
     margin-left: 20px;
 }
 
 .mission.animate {
-    animation: fadeInUp 0.5s ease-out forwards;
+    animation: revealUp 2s cubic-bezier(0.4, 0.2, 0.4, 1) forwards;
 }
 
 .vision.animate {
-    animation: fadeInUp 0.5s ease-out forwards;
+    animation: revealUp 2s cubic-bezier(0.4, 0.2, 0.4, 1) forwards;
 }
 
 .mission h3, .vision h3 {
@@ -411,6 +411,18 @@ footer p {
 }
 
 /* Animations */
+/* حركة ظهور الكروت: غيّري 2s فوق لو عايزاها أبطأ أو أسرع */
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(70px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
