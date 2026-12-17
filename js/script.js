@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 observer.unobserve(entry.target); // يظهر مرة واحدة ومايختفيش تاني
             }
         });
-    }, { threshold: 0, rootMargin: '0px 0px 100px 0px' }); // يبدأ قبل ما الكارت يوصل الشاشة
+    }, { threshold: 0.2 }); // يبدأ لما جزء من الكارت يبان في الشاشة
 
     servicesCards.forEach(card => {
         observer.observe(card);
